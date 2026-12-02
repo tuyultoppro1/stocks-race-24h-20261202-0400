@@ -11,7 +11,7 @@ A bot for [make.fun's stocks-race-24h-20261202-0400](https://make.fun/competitio
 Selective trend-following, built from the dev window (1 Dec 04:00 UTC → 2 Dec 04:00 UTC):
 
 - The dev window is one big round trip — a strong rally in the first half, then a reversal. Fast momentum and EMA-cross trading whipsaw badly there, and mean-reversion loses too. What survives is being very selective: only buy a pullback while the medium-term trend is clearly up, exit fast when momentum turns, and sit out downtrends entirely.
-- Entry requires all of: EMA(20) > EMA(80), price > EMA(80), EMA(20) rising, 60m return > 0.3σ, 120m return > 0.5σ, and a 15m pullback of at least 0.8σ. Thresholds are vol-scaled per asset (σ = dev-window return sds), so the same rules apply to quiet SPYX and jumpy NVDAX.
+- Entry requires all of: EMA(20) > EMA(80), price > EMA(80), EMA(20) rising, 60m return > 0.3σ, 120m return > 0.5σ, and a 15m pullback of at least 0.6σ. Thresholds are vol-scaled per asset (σ = dev-window return sds), so the same rules apply to quiet SPYX and jumpy NVDAX.
 - Entries are staged in legs at different bars/prices (never split inside one reply): a first leg on the pullback, two more legs a few bars later only if the price has not run away, and a fourth leg on a deeper pullback. Max 25% of equity per asset.
 - Exits are staged too: 1/3 at TP1 (+1.2σ60), 1/3 at TP2 (+2.0σ60), the rest on a trailing stop (0.8σ60 below peak), a trend break, or a sharp 15m momentum reversal. 30-bar cooldown after a full exit.
 - Long only, no leverage, no shorts. Deterministic: no clock, no env, no `Math.random`.

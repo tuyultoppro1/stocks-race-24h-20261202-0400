@@ -31,7 +31,7 @@ const DEFAULT_SD15 = 0.002; const DEFAULT_SD60 = 0.004; const DEFAULT_SD120 = 0.
 const FAST = 20;          // fast EMA length (bars)
 const SLOW = 80;          // slow EMA length (bars)
 const MIN_BARS = 130;     // bars of history before any entry
-const PULL_K = 0.8;       // entry pullback: 15m return < -PULL_K * sd15
+const PULL_K = 0.6;        // entry pullback: 15m return < -PULL_K * sd15 (tuned: 0.8 -> 0.6 for trade frequency; dev 21 -> 26 trades, PnL +$2.93 -> +$1.87, still > $0)
 const DEEP_K = 1.8;       // deeper-pullback leg: 15m return < -PULL_K*DEEP_K*sd15
 const R60_K = 0.3;        // entry needs 60m return > R60_K * sd60
 const R120_K = 0.5;       // entry needs 120m return > R120_K * sd120
@@ -142,8 +142,7 @@ await runBars({
           resetSym(s, j);
         }
       } else {
-        // Flat: reset any stale leg state left by a filled full exit.
-        if (s.legs > 0 && s.sched.length === 0) { /* keep coolUntil */ }
+        // Flat: no stale leg state can survive a filled full exit (resetSym clears it).
         if (j < s.coolUntil) continue;
         if (up && r60 > R60_K * sd60 && r120 > R120_K * sd120 && r15 < -PULL_K * sd15) {
           const notional = legNotional(equity, cash, LEG_BPS);
